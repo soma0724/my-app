@@ -1,4 +1,6 @@
 
+console.log("最新版のscript.jsを読み込みました");
+
 // フォームを取得
 const form = document.getElementById("touring-form");
 
@@ -30,8 +32,14 @@ routeTypes.forEach(function (routeType) {
 // 送信結果を表示する場所を取得
 const resultMessage = document.getElementById("result-message");
 
-// フォームが送信されたときの処理
+// 入力画面と結果画面を取得
+const inputScreen = document.getElementById("input-screen");
+const resultScreen = document.getElementById("result-screen");
 
+// 条件変更ボタンを取得
+const backButton = document.getElementById("back-to-input-button");
+
+// フォームが送信されたときの処理
 form.addEventListener("submit", async function (event) {
 
     // ページの再読み込みを防ぐ
@@ -90,6 +98,16 @@ form.addEventListener("submit", async function (event) {
         console.log("送信した条件:", touringConditions);
         console.log("サーバーからの返答:", result);
 
+        // 入力画面を非表示にする
+        inputScreen.hidden = true;
+
+        // 結果画面を表示する
+        resultScreen.hidden = false;
+
+        // 画面切り替えの確認
+        console.log("入力画面のhidden:", inputScreen.hidden);
+        console.log("結果画面のhidden:", resultScreen.hidden);
+
     } catch (error) {
         console.error("通信エラー:", error);
         resultMessage.textContent =
@@ -98,3 +116,13 @@ form.addEventListener("submit", async function (event) {
 
 });
 
+// 条件変更ボタンが押されたときの処理
+backButton.addEventListener("click", function () {
+
+    // 結果画面を非表示にする
+    resultScreen.hidden = true;
+
+    // 入力画面を表示する
+    inputScreen.hidden = false;
+
+});

@@ -261,3 +261,8 @@ fieldset {
         gap: 0;
     }
 }
+
+/* hidden属性が付いた要素を確実に非表示にする */
+[hidden] {
+    display: none !important;
+}

@@ -19,122 +19,225 @@
     <!-- メインコンテンツ -->
     <main class="main">
 
-        <!-- メインタイトル -->
-        <section class="hero">
-            <h2>次の目的地は、自由に。</h2>
-            <p>あなたにぴったりのツーリングコースを提案します。</p>
-        </section>
+        <section id="input-screen">
+            <!-- メインタイトル -->
+            <section class="hero">
+                <h2>次の目的地は、自由に。</h2>
+                <p>あなたにぴったりのツーリングコースを提案します。</p>
+            </section>
 
-        <!-- 条件入力フォーム -->
-        <section class="form-section">
-            <h2>ツーリング条件を設定</h2>
+            <!-- 条件入力フォーム -->
+            <section class="form-section">
+                <h2>ツーリング条件を設定</h2>
 
-            <!-- ルート形式 -->
-            <fieldset class="form-group">
-                <legend>ルート形式</legend>
+                <form id="touring-form">
 
-                <div class="route-type-options">
-                    <label class="route-type-card">
-                        <input type="radio" name="routeType" value="round" checked>
+                    <!-- ルート形式 -->
+                    <fieldset class="form-group">
+                        <legend>ルート形式</legend>
 
-                        <span class="route-type-icon">⟳</span>
-                        <span class="route-type-title">周遊コース</span>
-                        <span class="route-type-description">
-                            出発地点に戻る
-                        </span>
-                    </label>
+                        <div class="route-type-options">
+                            <label class="route-type-card">
+                                <input type="radio" name="routeType" value="round" checked>
 
-                    <label class="route-type-card">
-                        <input type="radio" name="routeType" value="oneway">
+                                <span class="route-type-icon">⟳</span>
+                                <span class="route-type-title">周遊コース</span>
+                                <span class="route-type-description">
+                                    出発地点に戻る
+                                </span>
+                            </label>
 
-                        <span class="route-type-icon">⌖</span>
-                        <span class="route-type-title">片道コース</span>
-                        <span class="route-type-description">
-                            目的地を設定する
-                        </span>
-                    </label>
-                </div>
-            </fieldset>
+                            <label class="route-type-card">
+                                <input type="radio" name="routeType" value="oneway">
 
-            <!-- 目的地（片道コースの場合のみ表示） -->
-            <div class="form-group" id="destination-group" hidden>
-                <label for="destination">目的地</label>
-                <input type="text" id="destination" name="destination" placeholder="例：天橋立">
-            </div>
+                                <span class="route-type-icon">⌖</span>
+                                <span class="route-type-title">片道コース</span>
+                                <span class="route-type-description">
+                                    目的地を設定する
+                                </span>
+                            </label>
+                        </div>
+                    </fieldset>
 
-            <form id="touring-form">
+                    <!-- 目的地（片道コースの場合のみ表示） -->
+                    <div class="form-group" id="destination-group" hidden>
+                        <label for="destination">目的地</label>
+                        <input type="text" id="destination" name="destination" placeholder="例：天橋立">
+                    </div>
 
-                <!-- 希望時間・距離 -->
-                <div class="form-row">
+                    <!-- 希望時間・距離 -->
+                    <div class="form-row">
 
+                        <div class="form-group">
+                            <label for="time">希望時間</label>
+                            <select id="time" name="time">
+                                <option value="2">2時間</option>
+                                <option value="3">3時間</option>
+                                <option value="4" selected>4時間</option>
+                                <option value="5">5時間</option>
+                                <option value="6">6時間</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="distance">希望距離</label>
+                            <div class="input-unit">
+                                <input type="number" id="distance" name="distance" placeholder="例：150" min="1">
+                                <span>km</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- 走りたい道 -->
+                    <fieldset class="form-group">
+                        <legend>走りたい道</legend>
+
+                        <div class="checkbox-group">
+                            <label>
+                                <input type="checkbox" name="road" value="mountain">
+                                山道
+                            </label>
+
+                            <label>
+                                <input type="checkbox" name="road" value="lakeside">
+                                湖岸
+                            </label>
+
+                            <label>
+                                <input type="checkbox" name="road" value="seaside">
+                                海沿い
+                            </label>
+
+                            <label>
+                                <input type="checkbox" name="road" value="winding">
+                                ワインディング
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <!-- 方面 -->
                     <div class="form-group">
-                        <label for="time">希望時間</label>
-                        <select id="time" name="time">
-                            <option value="2">2時間</option>
-                            <option value="3">3時間</option>
-                            <option value="4" selected>4時間</option>
-                            <option value="5">5時間</option>
-                            <option value="6">6時間</option>
+                        <label for="direction">希望する方面</label>
+                        <select id="direction" name="direction">
+                            <option value="">指定しない</option>
+                            <option value="north">北方面</option>
+                            <option value="south">南方面</option>
+                            <option value="east">東方面</option>
+                            <option value="west">西方面</option>
                         </select>
                     </div>
 
-                    <div class="form-group">
-                        <label for="distance">希望距離</label>
-                        <div class="input-unit">
-                            <input type="number" id="distance" name="distance" placeholder="例：150" min="1">
-                            <span>km</span>
+                    <!-- 提案ボタン -->
+                    <button type="submit" class="submit-button">
+                        コースを提案する
+                    </button>
+
+                    <p id="result-message" role="status" aria-live="polite"></p>
+
+                </form>
+            </section>
+        </section>
+
+        <section id="result-screen" hidden>
+            <!-- 結果画面のタイトル -->
+            <section class="result-header">
+                <h2>あなたにおすすめのコース</h2>
+                <p>入力された条件をもとに、3つのコースを提案しました。</p>
+            </section>
+
+            <!-- 地図エリア -->
+            <section class="map-section">
+                <h3>コースマップ</h3>
+
+                <div id="map">
+                    <p>ここにGoogle Mapsが表示されます。</p>
+                </div>
+            </section>
+
+            <!-- コース候補 -->
+            <section class="route-section">
+                <h3>コース候補</h3>
+
+                <div class="route-list">
+
+                    <!-- コース1 -->
+                    <article class="route-card">
+                        <div class="route-card-header">
+                            <h4>コース1</h4>
+                            <span class="route-label">おすすめ</span>
                         </div>
-                    </div>
+
+                        <p class="route-name">琵琶湖周遊コース</p>
+
+                        <div class="route-info">
+                            <p>走行距離：150 km</p>
+                            <p>所要時間：約3時間30分</p>
+                        </div>
+
+                        <p class="route-description">
+                            琵琶湖の湖岸道路を走る、景色を楽しめるコースです。
+                        </p>
+
+                        <button type="button" class="select-route-button" data-route="1">
+                            このコースを選択
+                        </button>
+                    </article>
+
+                    <!-- コース2 -->
+                    <article class="route-card">
+                        <div class="route-card-header">
+                            <h4>コース2</h4>
+                        </div>
+
+                        <p class="route-name">山間ワインディングコース</p>
+
+                        <div class="route-info">
+                            <p>走行距離：120 km</p>
+                            <p>所要時間：約3時間</p>
+                        </div>
+
+                        <p class="route-description">
+                            山道やカーブの多い道路を楽しめるコースです。
+                        </p>
+
+                        <button type="button" class="select-route-button" data-route="2">
+                            このコースを選択
+                        </button>
+                    </article>
+
+                    <!-- コース3 -->
+                    <article class="route-card">
+                        <div class="route-card-header">
+                            <h4>コース3</h4>
+                        </div>
+
+                        <p class="route-name">自然満喫コース</p>
+
+                        <div class="route-info">
+                            <p>走行距離：140 km</p>
+                            <p>所要時間：約3時間20分</p>
+                        </div>
+
+                        <p class="route-description">
+                            自然豊かな景色と走りやすさを重視したコースです。
+                        </p>
+
+                        <button type="button" class="select-route-button" data-route="3">
+                            このコースを選択
+                        </button>
+                    </article>
 
                 </div>
+            </section>
 
-                <!-- 走りたい道 -->
-                <fieldset class="form-group">
-                    <legend>走りたい道</legend>
-
-                    <div class="checkbox-group">
-                        <label>
-                            <input type="checkbox" name="road" value="mountain">
-                            山道
-                        </label>
-
-                        <label>
-                            <input type="checkbox" name="road" value="lakeside">
-                            湖岸
-                        </label>
-
-                        <label>
-                            <input type="checkbox" name="road" value="seaside">
-                            海沿い
-                        </label>
-
-                        <label>
-                            <input type="checkbox" name="road" value="winding">
-                            ワインディング
-                        </label>
-                    </div>
-                </fieldset>
-
-                <!-- 方面 -->
-                <div class="form-group">
-                    <label for="direction">希望する方面</label>
-                    <select id="direction" name="direction">
-                        <option value="">指定しない</option>
-                        <option value="north">北方面</option>
-                        <option value="south">南方面</option>
-                        <option value="east">東方面</option>
-                        <option value="west">西方面</option>
-                    </select>
-                </div>
-
-                <!-- 提案ボタン -->
-                <button type="submit" class="submit-button">
-                    コースを提案する
+            <!-- 条件変更ボタン -->
+            <div class="result-actions">
+                <button type="button" id="back-to-input-button">
+                    条件を変更する
                 </button>
+            </div>
 
-                <p id="result-message" role="status" aria-live="polite"></p>
-
-            </form>
         </section>
 
     </main>
